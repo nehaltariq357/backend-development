@@ -1,0 +1,55 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// 1-1
+
+model Users {
+  id      Int     @id @default(autoincrement())
+  name    String
+  profile Profile?
+}
+
+model Profile {
+  id     Int    @id @default(autoincrement())
+  bio    String
+  userId Int    @unique
+  user   Users   @relation(fields: [userId], references: [id])
+}
+
+
+
+// 1-M
+
+model Users1{
+  id Int     @id @default(autoincrement())
+  name String
+  posts1 Post1[] 
+}
+
+model Post1{
+  id Int     @id @default(autoincrement())
+  bio String
+  userId Int 
+  user Users1 @relation(fields:[userId], references:[id])
+}
+
+// m-M
+
+model Student{
+  id Int @id @default(autoincrement())
+  name String
+  courses Courses[]
+}
+
+model Courses{
+  id Int @id @default(autoincrement())
+  name String
+  student Student[]
+}
+
